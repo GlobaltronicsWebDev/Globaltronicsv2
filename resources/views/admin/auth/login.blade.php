@@ -30,28 +30,7 @@
 </head>
 <body class="min-h-full bg-slate-100 font-sans text-slate-900 antialiased">
     <main class="min-h-screen flex items-center justify-center p-4 sm:p-8">
-        <div class="grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-2xl shadow-slate-900/10 lg:min-h-[620px] lg:grid-cols-[1.05fr_0.95fr]">
-            <section class="relative hidden flex-col justify-between overflow-hidden bg-[#082b61] p-10 text-white lg:flex xl:p-14">
-                <div class="absolute -right-28 -top-24 h-80 w-80 rounded-full border-[48px] border-white/5"></div>
-                <div class="absolute -bottom-36 -left-24 h-96 w-96 rounded-full bg-blue-500/15 blur-3xl"></div>
-
-                <div class="relative z-10 max-w-md py-12">
-                    <p class="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-blue-200">Globaltronics</p>
-                    <h1 class="text-4xl font-semibold leading-tight tracking-tight xl:text-5xl">Your business,<br>in one place.</h1>
-                    <p class="mt-5 max-w-sm text-sm leading-7 text-blue-100/80">
-                        A central workspace for managing website content, enquiries, and your digital services.
-                    </p>
-                    <div class="mt-9 flex items-center gap-3 text-sm text-blue-100/90">
-                        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10">
-                            <i class="fa-solid fa-shield-halved text-sm"></i>
-                        </span>
-                        Secure administrator access
-                    </div>
-                </div>
-
-                <p class="relative z-10 text-xs text-blue-200/70">&copy; {{ date('Y') }} Globaltronics. All rights reserved.</p>
-            </section>
-
+        <div class="w-full max-w-xl overflow-hidden rounded-3xl bg-white shadow-2xl shadow-slate-900/10 lg:min-h-[620px]">
             <section class="flex items-center justify-center px-6 py-10 sm:px-12 lg:px-10 xl:px-16">
                 <div class="w-full max-w-md">
                     <a href="{{ url('/') }}" class="mb-10 inline-flex items-center gap-2 text-xs font-medium text-slate-500 transition hover:text-[#0047ba] lg:hidden">
@@ -62,7 +41,7 @@
                     <div class="mb-8">
                         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#0047ba]">Admin portal</p>
                         <h2 class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">Welcome back</h2>
-                        <p class="mt-2 text-sm leading-6 text-slate-500">Sign in to continue to your workspace.</p>
+                        <p class="mt-2 text-sm leading-6 text-slate-500">Sign in to continue.</p>
                     </div>
 
                     @if(session('info'))
@@ -90,7 +69,7 @@
                             <div class="relative">
                                 <i class="fa-regular fa-envelope pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-slate-400"></i>
                                 <input id="email" name="email" type="email" autocomplete="username" required autofocus
-                                       value="{{ old('email', '') }}" placeholder="name@company.com"
+                                       value="{{ old('email', '') }}" placeholder="email@example.com"
                                        class="w-full rounded-xl border border-slate-200 bg-white py-3.5 pl-11 pr-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#0047ba] focus:ring-4 focus:ring-blue-100">
                             </div>
                         </div>
