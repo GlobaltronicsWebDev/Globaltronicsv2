@@ -208,9 +208,36 @@
             color: #0f172a !important;
         }
 
-        #admin-dashboard-hero {
+        #admin-mobile-header,
+        #admin-mobile-header * {
             color: #ffffff !important;
         }
+
+        #admin-sidebar [class~="text-[10px]"] {
+            font-size: 0.6875rem !important;
+        }
+
+        #admin-sidebar [class~="text-[11px]"] {
+            color: #475569 !important;
+            font-size: 0.75rem !important;
+        }
+
+        #admin-sidebar .text-xs {
+            font-size: 0.8125rem !important;
+        }
+
+        #admin-workspace .text-xs {
+            font-size: 0.8125rem !important;
+        }
+
+        #admin-workspace [class~="text-[10px]"] {
+            font-size: 0.6875rem !important;
+        }
+
+        #admin-workspace [class~="text-[11px]"] {
+            font-size: 0.75rem !important;
+        }
+
     </style>
 
     @stack('styles')
@@ -232,7 +259,7 @@
 @endphp
 
     <!-- Mobile Top Navigation Header -->
-    <header class="md:hidden bg-[#0047ba] text-white px-4 py-3 flex items-center justify-between shadow-md sticky top-0 z-40">
+    <header id="admin-mobile-header" class="md:hidden bg-[#0047ba] text-white px-4 py-3 flex items-center justify-between shadow-md sticky top-0 z-40">
         <a href="{{ $homeRoute }}" class="flex items-center space-x-2">
             <img src="{{ asset('assets/images/logos/global_logo.webp') }}" alt="Globaltronics" class="h-7 w-auto object-contain brightness-0 invert">
             <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded">{{ $badgeText }}</span>
@@ -261,14 +288,14 @@
             <!-- Current Logged In Profile -->
             <div class="p-5 border-b border-slate-200 bg-slate-50/70">
                 <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-xl bg-[#0047ba] text-white flex items-center justify-center font-bold text-base shadow-xs">
+                    <div class="w-10 h-10 rounded-xl bg-[#0047ba] text-white-force flex items-center justify-center font-bold text-base shadow-xs">
                         {{ strtoupper(substr($currentUser->name ?? 'User', 0, 1)) }}
                     </div>
                     <div class="flex-1 min-w-0">
                         <p class="text-sm font-bold text-slate-900 truncate">
                             {{ $currentUser->name ?? 'User' }}
                         </p>
-                        <div class="flex items-center gap-2 mt-0.5">
+                        <div class="flex items-center gap-2 mt-1">
                             <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-50 text-[#0047ba] border border-blue-200">
                                 {{ $currentUser->role_title ?? 'Staff' }}
                             </span>
@@ -291,7 +318,7 @@
                     <div>
                         <button type="button" 
                                 onclick="toggleSidebarSection('nav-section-content', 'chevron-section-content')"
-                                class="w-full flex items-center justify-between px-3 pt-2 pb-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 hover:text-slate-800 transition-colors cursor-pointer select-none group">
+                                class="w-full flex items-center justify-between px-3 pt-2 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600 hover:text-slate-900 transition-colors cursor-pointer select-none group">
                             <span>Content Management</span>
                             <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 group-hover:text-slate-600 transition-transform duration-200" id="chevron-section-content"></i>
                         </button>
@@ -320,7 +347,7 @@
                     <div>
                         <button type="button" 
                                 onclick="toggleSidebarSection('nav-section-careers', 'chevron-section-careers')"
-                                class="w-full flex items-center justify-between px-3 pt-3 pb-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 hover:text-slate-800 transition-colors cursor-pointer select-none group">
+                                class="w-full flex items-center justify-between px-3 pt-3 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600 hover:text-slate-900 transition-colors cursor-pointer select-none group">
                             <span>{{ $currentUser && !$currentUser->isAdmin() ? 'Careers & Hiring' : 'Careers Portal' }}</span>
                             <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 group-hover:text-slate-600 transition-transform duration-200" id="chevron-section-careers"></i>
                         </button>
@@ -361,7 +388,7 @@
                     <div>
                         <button type="button" 
                                 onclick="toggleSidebarSection('nav-section-inquiries', 'chevron-section-inquiries')"
-                                class="w-full flex items-center justify-between px-3 pt-3 pb-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 hover:text-slate-800 transition-colors cursor-pointer select-none group">
+                                class="w-full flex items-center justify-between px-3 pt-3 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600 hover:text-slate-900 transition-colors cursor-pointer select-none group">
                             <span>Client Inquiries & Quotes</span>
                             <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 group-hover:text-slate-600 transition-transform duration-200" id="chevron-section-inquiries"></i>
                         </button>
@@ -387,7 +414,7 @@
                     <div>
                         <button type="button" 
                                 onclick="toggleSidebarSection('nav-section-services', 'chevron-section-services')"
-                                class="w-full flex items-center justify-between px-3 pt-3 pb-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 hover:text-slate-800 transition-colors cursor-pointer select-none group">
+                                class="w-full flex items-center justify-between px-3 pt-3 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600 hover:text-slate-900 transition-colors cursor-pointer select-none group">
                             <span>Services: LED & iPosters</span>
                             <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 group-hover:text-slate-600 transition-transform duration-200" id="chevron-section-services"></i>
                         </button>
@@ -429,7 +456,7 @@
                     <div>
                         <button type="button" 
                                 onclick="toggleSidebarSection('nav-section-tools', 'chevron-section-tools')"
-                                class="w-full flex items-center justify-between px-3 pt-3 pb-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 hover:text-slate-800 transition-colors cursor-pointer select-none group">
+                                class="w-full flex items-center justify-between px-3 pt-3 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600 hover:text-slate-900 transition-colors cursor-pointer select-none group">
                             <span>Data & System Tools</span>
                             <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 group-hover:text-slate-600 transition-transform duration-200" id="chevron-section-tools"></i>
                         </button>
@@ -450,7 +477,7 @@
                     </div>
                 @endif
 
-                <div class="px-3 pt-5 pb-1 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                <div class="px-3 pt-5 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-600">
                     Website Preview
                 </div>
 
@@ -484,22 +511,22 @@
                     <span>Sign Out</span>
                 </button>
             </form>
-            <p class="text-center text-[11px] text-slate-500 mt-3">
+            <p class="text-center text-xs text-slate-600 mt-3">
                 &copy; {{ date('Y') }} Globaltronics CMS v2.0
             </p>
         </div>
     </aside>
 
     <!-- Main Content Area -->
-    <div class="flex-1 flex flex-col min-w-0 overflow-y-auto bg-slate-50">
+    <div id="admin-workspace" class="flex-1 flex flex-col min-w-0 overflow-y-auto bg-slate-50">
         
         <!-- Top App Bar -->
-        <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 h-20 px-6 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-xs">
+        <header class="bg-white border-b border-slate-200 min-h-20 px-5 sm:px-8 py-3 flex items-center justify-between gap-4 sticky top-0 z-30">
             <div>
-                <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
+                <h1 class="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight flex items-center gap-2.5">
                     @yield('header-title', "What's New CMS")
                 </h1>
-                <p class="text-xs text-slate-500 mt-0.5">
+                <p class="text-sm text-slate-600 mt-1">
                     @yield('header-subtitle', 'Manage banner articles, announcements, and uploads on the live site.')
                 </p>
             </div>
@@ -616,7 +643,7 @@
         </div>
 
         <!-- Main Workspace Body -->
-        <main class="flex-1 px-6 sm:px-8 py-4 pb-16">
+        <main class="flex-1 px-5 sm:px-8 py-6 pb-16">
             @yield('content')
         </main>
     </div>
