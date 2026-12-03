@@ -115,15 +115,27 @@ Route::match(['get', 'post'], '/admin/logout', [AuthController::class, 'logout']
 // Protected Admin CMS Routes
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', function () {
-        if (request()->user()) {
-            if (request()->user()->role === 'sales') {
-                return redirect()->route('admin.inquiries.index');
-            }
-            if (request()->user()->role === 'hr') {
-                return redirect()->route('admin.careers.index');
-            }
+        $user = request()->user();
+
+        if ($user->role === 'sales') {
+            return redirect()->route('admin.inquiries.index');
         }
-        return redirect()->route('admin.news.index');
+        if ($user->role === 'hr') {
+            return redirect()->route('admin.careers.index');
+        }
+        if (!$user->isAdmin()) {
+            return redirect()->route('admin.news.index');
+        }
+
+        $dashboardStats = [
+            'publishedNews' => \App\Models\News::where('is_active', true)->count(),
+            'newInquiries' => \App\Models\Inquiry::where('status', 'new')->count(),
+            'newApplications' => \App\Models\JobApplication::where('status', 'new')->count(),
+            'activeCareers' => \App\Models\Career::where('is_active', true)->count(),
+        ];
+        $recentNews = \App\Models\News::query()->orderByDesc('updated_at')->take(5)->get();
+
+        return view('admin.dashboard', compact('dashboardStats', 'recentNews'));
     })->name('dashboard');
 
     // Careers & Job Applications (Accessible by Admin and HR)

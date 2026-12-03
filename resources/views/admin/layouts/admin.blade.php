@@ -207,6 +207,10 @@
             background-color: #e2e8f0 !important;
             color: #0f172a !important;
         }
+
+        #admin-dashboard-hero {
+            color: #ffffff !important;
+        }
     </style>
 
     @stack('styles')
@@ -214,7 +218,7 @@
 <body class="h-full bg-slate-50 text-slate-800 flex flex-col md:flex-row antialiased">
 @php
     $currentUser = Auth::user();
-    $homeRoute = route('admin.news.index');
+    $homeRoute = route('admin.dashboard');
     $badgeText = 'CMS';
     if ($currentUser) {
         if ($currentUser->role === 'sales') {
@@ -242,8 +246,8 @@
     <div id="sidebar-overlay" onclick="toggleAdminSidebar()" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-40 hidden md:hidden"></div>
 
     <!-- Desktop & Drawer Sidebar -->
-    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white border-r border-slate-200 flex flex-col justify-between transform -translate-x-full md:translate-x-0 md:static md:inset-auto transition-transform duration-300 ease-in-out shadow-xs">
-        <div>
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200 flex flex-col justify-between transform -translate-x-full md:translate-x-0 md:static md:inset-auto transition-transform duration-300 ease-in-out shadow-xs">
+        <div class="flex min-h-0 flex-1 flex-col">
             <!-- Sidebar Header Brand -->
             <div id="admin-top-brand" class="h-20 bg-gradient-to-r from-[#003896] to-[#0047ba] px-6 flex items-center justify-between border-b border-blue-800/40">
                 <a href="{{ $homeRoute }}" class="flex items-center space-x-3">
@@ -274,7 +278,14 @@
             </div>
 
             <!-- Navigation Links -->
-            <nav class="p-4 space-y-2 text-sm font-medium">
+            <nav class="flex-1 overflow-y-auto p-4 space-y-2 text-sm font-medium">
+                @if($currentUser && $currentUser->isAdmin())
+                    <a href="{{ route('admin.dashboard') }}"
+                       class="group mb-3 flex items-center space-x-3 rounded-xl px-3.5 py-2.5 transition-all {{ request()->routeIs('admin.dashboard') ? 'bg-[#0047ba] text-white shadow-sm font-semibold' : 'text-slate-700 hover:bg-slate-100 hover:text-[#0047ba]' }}">
+                        <i class="fa-solid fa-chart-pie w-5 text-center text-sm {{ request()->routeIs('admin.dashboard') ? 'text-white' : 'text-slate-500 group-hover:text-[#0047ba]' }}"></i>
+                        <span>Overview</span>
+                    </a>
+                @endif
                 @if(Auth::user() && Auth::user()->isAdmin())
                     <!-- Content Management Section -->
                     <div>
@@ -501,11 +512,13 @@
                         <span>Preview Live News</span>
                     </a>
 
-                    <a href="{{ route('admin.news.create') }}" 
-                       class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-[#0047ba] hover:bg-blue-700 text-xs font-bold text-white shadow-sm transition-all active:scale-95">
-                        <i class="fa-solid fa-plus"></i>
-                        <span>Upload Article</span>
-                    </a>
+                    @unless(request()->routeIs('admin.dashboard'))
+                        <a href="{{ route('admin.news.create') }}"
+                           class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-[#0047ba] hover:bg-blue-700 text-xs font-bold text-white shadow-sm transition-all active:scale-95">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Upload Article</span>
+                        </a>
+                    @endunless
                 @elseif($currentUser && $currentUser->role === 'sales')
                     <a href="{{ url('/#solutions') }}" target="_blank" 
                        class="hidden sm:inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 border border-slate-200 shadow-xs transition-colors">
