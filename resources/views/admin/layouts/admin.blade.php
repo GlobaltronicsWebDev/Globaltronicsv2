@@ -127,7 +127,7 @@
         }
 
         /* Turn text-white into bold readable dark text, EXCEPT on primary colored buttons/badges */
-        .text-white:not(button.bg-\[\#0047ba\]):not(button.bg-\[\#0047ba\] *):not(a.bg-\[\#0047ba\]):not(a.bg-\[\#0047ba\] *):not(button.bg-red-600):not(button.bg-red-600 *):not(a.bg-red-600):not(a.bg-red-600 *):not(button.bg-blue-600):not(button.bg-blue-600 *):not(a.bg-blue-600):not(a.bg-blue-600 *):not(button.bg-emerald-600):not(button.bg-emerald-600 *):not(a.bg-emerald-600):not(a.bg-emerald-600 *):not(.bg-amber-500 *):not(#admin-top-brand *):not(.badge-white-text):not(.text-white-force) {
+        .text-white:not(button.bg-\[\#0047ba\]):not(button.bg-\[\#0047ba\] *):not(a.bg-\[\#0047ba\]):not(a.bg-\[\#0047ba\] *):not(button.bg-red-600):not(button.bg-red-600 *):not(a.bg-red-600):not(a.bg-red-600 *):not(button.bg-blue-600):not(button.bg-blue-600 *):not(a.bg-blue-600):not(a.bg-blue-600 *):not(button.bg-emerald-600):not(button.bg-emerald-600 *):not(a.bg-emerald-600):not(a.bg-emerald-600 *):not(.bg-amber-500 *):not(#admin-top-brand *):not(#admin-mobile-header):not(#admin-mobile-header *):not(.badge-white-text):not(.text-white-force) {
             color: #0f172a !important;
         }
 
@@ -276,7 +276,7 @@
     <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200 flex flex-col justify-between transform -translate-x-full md:translate-x-0 md:static md:inset-auto transition-transform duration-300 ease-in-out shadow-xs">
         <div class="flex min-h-0 flex-1 flex-col">
             <!-- Sidebar Header Brand -->
-            <div id="admin-top-brand" class="h-20 bg-gradient-to-r from-[#003896] to-[#0047ba] px-6 flex items-center justify-between border-b border-blue-800/40">
+            <div id="admin-top-brand" class="h-20 bg-[#082b61] px-6 flex items-center justify-between border-b border-[#082b61]">
                 <a href="{{ $homeRoute }}" class="flex items-center space-x-3">
                     <img src="{{ asset('assets/images/logos/global_logo.webp') }}" alt="Globaltronics" class="h-9 w-auto object-contain brightness-0 invert">
                 </a>
@@ -539,13 +539,11 @@
                         <span>Preview Live News</span>
                     </a>
 
-                    @unless(request()->routeIs('admin.dashboard'))
-                        <a href="{{ route('admin.news.create') }}"
-                           class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-[#0047ba] hover:bg-blue-700 text-xs font-bold text-white shadow-sm transition-all active:scale-95">
-                            <i class="fa-solid fa-plus"></i>
-                            <span>Upload Article</span>
-                        </a>
-                    @endunless
+                    <a href="{{ route('admin.news.create') }}"
+                       class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-[#0047ba] hover:bg-blue-700 text-xs font-bold text-white shadow-sm transition-all active:scale-95">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Upload Article</span>
+                    </a>
                 @elseif($currentUser && $currentUser->role === 'sales')
                     <a href="{{ url('/#solutions') }}" target="_blank" 
                        class="hidden sm:inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 border border-slate-200 shadow-xs transition-colors">
