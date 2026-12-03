@@ -6,6 +6,15 @@
 
 @section('content')
 <div class="space-y-6">
+    <section class="mb-2">
+        <h2 id="dashboard-greeting" data-admin-name="{{ Auth::user()->name }}" class="text-xl font-semibold text-slate-900">
+            Welcome back, {{ Auth::user()->name }}.
+        </h2>
+        <p class="mt-1 text-sm text-slate-600">
+            <time id="dashboard-local-time" datetime="{{ now()->toIso8601String() }}">{{ now()->format('l, F j, Y · g:i A') }}</time>
+        </p>
+    </section>
+
     <section aria-label="Website overview">
         <div class="mb-3">
             <h2 class="text-sm font-semibold text-slate-800">At a glance</h2>
@@ -82,3 +91,34 @@
     </section>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    (() => {
+        const dashboardGreeting = document.getElementById('dashboard-greeting');
+        const dashboardClock = document.getElementById('dashboard-local-time');
+
+        function updateDashboardDateTime() {
+            const currentTime = new Date();
+            const adminName = dashboardGreeting.dataset.adminName.trim().split(/\s+/)[0];
+            const hour = currentTime.getHours();
+            const greeting = hour < 12 ? 'Good morning' : (hour < 18 ? 'Good afternoon' : 'Good evening');
+
+            dashboardGreeting.textContent = `${greeting}, ${adminName}.`;
+            dashboardClock.dateTime = currentTime.toISOString();
+            dashboardClock.textContent = `${currentTime.toLocaleDateString(undefined, {
+                weekday: 'long',
+                month: 'long',
+                day: 'numeric',
+                year: 'numeric'
+            })} · ${currentTime.toLocaleTimeString(undefined, {
+                hour: 'numeric',
+                minute: '2-digit'
+            })}`;
+        }
+
+        updateDashboardDateTime();
+        window.setInterval(updateDashboardDateTime, 60000);
+    })();
+</script>
+@endpush

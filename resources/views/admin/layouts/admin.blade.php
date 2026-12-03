@@ -238,6 +238,43 @@
             font-size: 0.75rem !important;
         }
 
+        #admin-workspace [class*="text-[#0047ba]"],
+        #admin-workspace [class*="text-blue-"],
+        #admin-workspace [class*="text-cyan-"],
+        #admin-workspace [class*="text-emerald-"],
+        #admin-workspace [class*="text-indigo-"],
+        #admin-workspace [class*="text-orange-"],
+        #admin-workspace [class*="text-purple-"],
+        #admin-workspace [class*="text-pink-"],
+        #admin-workspace [class*="text-sky-"],
+        #admin-workspace [class*="text-teal-"],
+        #admin-workspace [class*="text-violet-"],
+        #admin-workspace [class*="text-amber-"] {
+            color: #475569 !important;
+        }
+
+        #admin-workspace [class*="bg-blue-50"],
+        #admin-workspace [class*="bg-blue-100"],
+        #admin-workspace [class*="bg-blue-500/10"],
+        #admin-workspace [class*="bg-blue-500/20"],
+        #admin-workspace [class*="bg-cyan-50"],
+        #admin-workspace [class*="bg-emerald-50"],
+        #admin-workspace [class*="bg-emerald-100"],
+        #admin-workspace [class*="bg-emerald-500/10"],
+        #admin-workspace [class*="bg-emerald-500/20"],
+        #admin-workspace [class*="bg-indigo-50"],
+        #admin-workspace [class*="bg-orange-50"],
+        #admin-workspace [class*="bg-purple-50"],
+        #admin-workspace [class*="bg-pink-50"],
+        #admin-workspace [class*="bg-sky-50"],
+        #admin-workspace [class*="bg-teal-50"],
+        #admin-workspace [class*="bg-violet-50"],
+        #admin-workspace [class*="bg-amber-50"],
+        #admin-workspace [class*="bg-amber-100"] {
+            background-color: #f1f5f9 !important;
+            border-color: #e2e8f0 !important;
+        }
+
     </style>
 
     @stack('styles')
